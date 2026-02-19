@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/cart">Cart</a>
+    <a href="/orders">Orders</a>
+</nav>
+
+<div class="products-container">
+    <div class="products-grid">
+
+        {% for product in products %}
+        <div class="card product-card"
+             onclick="window.location.href='/product/{{ product.id }}'"
+             style="cursor:pointer;">
+
+            <img src="{{ product.image_url }}" width="150">
+
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }}</p>
+
+            <!-- Prevent buttons from triggering card click -->
+            <div onclick="event.stopPropagation();">
+
+                <a href="/buy/{{ product.id }}">
+                    <button>Buy Now</button>
+                </a>
+
+                <a href="/add_to_cart/{{ product.id }}">
+                    <button>Add to Cart</button>
+                </a>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+</body>
+</html>

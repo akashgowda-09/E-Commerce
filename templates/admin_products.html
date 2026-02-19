@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Products</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<a href="/admin_add_product"><button>Add Product</button></a>
+{% for p in products %}
+<div class="card">
+<img src="{{p.image_url}}" width="150">
+<h3>{{p.name}}</h3>
+<a href="/admin_update_product/{{p.id}}"><button>Update</button></a>
+<a href="/admin_remove_product/{{p.id}}"><button>Remove</button></a>
+</div>
+{% endfor %}
+</body>
+</html>

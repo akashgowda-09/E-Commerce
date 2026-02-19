@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Products</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="manage-container">
+
+    <h1 class="manage-title">Manage Products</h1>
+
+    <!-- All Products (Top Single Card) -->
+    <div class="top-card">
+        <a href="/admin_all_products" class="admin-card large-card">
+            <h2>📦 All Products</h2>
+        </a>
+    </div>
+
+    <!-- Add Update Remove -->
+    <div class="admin-cards">
+
+        <a href="/admin_add_product" class="admin-card">
+            <h2>➕ Add Product</h2>
+        </a>
+
+        <a href="/admin_update_products" class="admin-card">
+            <h2>✏ Update Product</h2>
+        </a>
+
+        <a href="/admin_remove_products" class="admin-card">
+            <h2>🗑 Remove Product</h2>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Orders</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>All Orders</h2>
+
+{% if orders %}
+    {% for o in orders %}
+    <div class="card">
+
+        <h3>Product: {{ o.products.name }}</h3>
+
+        <p><b>Customer Name:</b> {{ o.name }}</p>
+        <p><b>Email:</b> {{ o.users.email }}</p>
+        <p><b>Contact:</b> {{ o.contact }}</p>
+        <p><b>Address:</b> {{ o.address }}</p>
+        <p><b>Pincode:</b> {{ o.pincode }}</p>
+
+        <p><b>Status:</b> {{ o.status }}</p>
+
+        {% if o.status == "delivering" %}
+            <a href="/mark_delivered/{{ o.id }}">
+                <button>Mark Delivered</button>
+            </a>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+{% else %}
+    <h3>No Orders Found</h3>
+{% endif %}
+
+</body>
+</html>

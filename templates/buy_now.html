@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Buy Now</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="center">
+<div class="box">
+<h2>Enter Details</h2>
+<form method="POST">
+<input name="name" placeholder="Name" required>
+<input name="contact" placeholder="Contact No" required>
+<input name="address" placeholder="Address" required>
+<input name="pincode" placeholder="Pincode" required>
+<button type="submit">Place Order</button>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/products">Back to Products</a>
+    <a href="/cart">Cart</a>
+    <a href="/orders">Orders</a>
+</nav>
+
+<div class="form-container">
+    <div class="form-box">
+
+        <img src="{{ product.image_url }}" width="250">
+
+        <h1>{{ product.name }}</h1>
+
+        <h2 style="color:#ff5722;">₹{{ product.price }}</h2>
+
+        <p style="margin:20px 0; font-size:16px; color:#333;">
+            {{ product.description }}
+        </p>
+
+        <a href="/buy/{{ product.id }}">
+            <button>Buy Now</button>
+        </a>
+
+        <a href="/add_to_cart/{{ product.id }}">
+            <button>Add to Cart</button>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

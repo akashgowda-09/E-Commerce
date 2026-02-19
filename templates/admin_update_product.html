@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="form-container">
+    <div class="form-box">
+        <h1>Update Product</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="modern-form">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" name="name" value="{{product.name}}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" name="price" value="{{product.price}}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" rows="4" required>{{product.description}}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Current Image</label><br>
+                <img src="{{product.image_url}}" width="180" style="border-radius:10px; margin-top:10px;">
+            </div>
+
+            <div class="form-group">
+                <label>Change Image (Optional)</label>
+                <input type="file" name="image">
+            </div>
+
+            <!-- Hidden field to keep old image if not changed -->
+            <input type="hidden" name="existing_image" value="{{product.image_url}}">
+
+            <button type="submit" class="submit-btn">Update Product</button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

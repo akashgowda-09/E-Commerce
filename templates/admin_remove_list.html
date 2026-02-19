@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Remove Products</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>Remove Products</h2>
+
+{% for p in products %}
+<div class="card">
+    <img src="{{p.image_url}}" width="120">
+    <h3>{{p.name}}</h3>
+
+    <a href="/admin_remove_product/{{p.id}}" onclick="return confirm('Are you sure?')">
+        <button style="background:red;">Remove</button>
+    </a>
+</div>
+{% endfor %}
+
+</body>
+</html>

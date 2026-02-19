@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Users</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<h2>Registered Users</h2>
+{% for u in users %}
+<div class="card">
+<h3>{{u.name}}</h3>
+<p>{{u.email}}</p>
+</div>
+{% endfor %}
+</body>
+</html>

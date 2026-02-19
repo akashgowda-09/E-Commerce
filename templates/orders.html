@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Orders</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<h2>Order History</h2>
+{% for o in orders %}
+<div class="card">
+<h3>{{o.products.name}}</h3>
+<p>Status: {{o.status}}</p>
+</div>
+{% endfor %}
+</body>
+</html>
